@@ -2,10 +2,16 @@ export default function App() {
   return (
     <main className="container mx-auto px-4 py-12">
       <div className="max-w-2xl">
-        <h1 className="text-5xl font-bold text-(--text) mb-6">
-          Justin Rorije zijn Prachtige Portfolio
+        <h1 className="text-5xl font-bold mb-2">
+          <span className="text-[#8B0000]">
+            Het Prachtige Portfolio van:
+          </span>
+          <br />
+          <span className="text-[#FF7518]">
+            Justin Rorije 
+          </span>
         </h1>
-        
+
         <p className="text-lg text-(--muted) leading-relaxed mb-8">
           Dit is de home page van het Portfolio.
         </p>
