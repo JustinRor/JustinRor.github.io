@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 .pixel-font {
   font-family: 'Press Start 2P', cursive;
@@ -22,12 +22,12 @@
   --radius-sm: 0.375rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
-  
+
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 10px 30px color-mix(in srgb, var(--accent) 10%, transparent);
-  
-  --font-main: "Roboto", sans-serif; 
+
+  --font-main: "Roboto", sans-serif;
 }
 
 body {
@@ -51,4 +51,58 @@ body {
   border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
   border-radius: 999px;
   font-weight: 500;
+}
+
+/* ===== Home page ===== */
+.pf-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 100vh;
+  display: flex; align-items: center; padding: 4rem 1.5rem 9rem; box-sizing: border-box;
+  background: radial-gradient(ellipse at 50% 100%, #3a0505 0%, #0a0a0a 60%); color: #d4d4d4; }
+.pf-wrap { position: relative; z-index: 2; width: 100%; max-width: 68rem; margin: 0 auto;
+  display: grid; gap: 3.5rem; align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+
+.pf-title { margin: 0; line-height: 1.15; }
+.pf-name { display: block; font-size: clamp(2.25rem, 6vw, 4.25rem); color: #FF7518;
+  text-shadow: 0 0 24px rgba(255,117,24,.45); }
+.pf-sub { display: block; margin-top: 1rem; font-size: clamp(1.1rem, 2.6vw, 1.75rem); color: #c1121f;
+  text-shadow: 0 0 18px rgba(193,18,31,.6); }
+.pf-bar { width: 9rem; height: 6px; margin: 1.75rem 0;
+  background: linear-gradient(90deg, #FF7518 0 50%, #c1121f 50% 75%, #8B0000 75%); }
+.pf-intro { font-size: 1.2rem; line-height: 1.7; margin: 0; }
+
+.pf-terminal { border: 2px solid #8B0000; border-radius: 10px; background: rgba(15,15,15,.92);
+  box-shadow: 8px 8px 0 #8B0000, 0 0 50px rgba(255,117,24,.18); transition: transform .2s, box-shadow .2s; }
+.pf-terminal:hover { transform: translate(-3px,-3px);
+  box-shadow: 11px 11px 0 #8B0000, 0 0 60px rgba(255,117,24,.3); }
+.pf-dots { display: flex; gap: 8px; padding: .8rem 1rem; border-bottom: 1px solid #3a0a0a; }
+.pf-dots i { width: 11px; height: 11px; background: #FF7518; }
+.pf-dots i:nth-child(2) { background: #c1121f; }
+.pf-dots i:nth-child(3) { background: #8B0000; }
+.pf-lines { list-style: none; margin: 0; padding: 1.5rem; font-family: ui-monospace, monospace; }
+.pf-lines li { display: flex; gap: .8rem; padding: .45rem 0; animation: pf-appear .4s both; }
+.pf-lines b { color: #FF7518; }
+.pf-cursor { display: inline-block; width: .6rem; height: 1.1rem; margin: 0 1.5rem 1.25rem;
+  background: #FF7518; animation: pf-blink 1s steps(1) infinite; }
+
+.pf-sun { position: absolute; z-index: 0; left: 50%; bottom: 18vh; width: min(34rem, 90vw); aspect-ratio: 1;
+  transform: translate(-50%, 50%); border-radius: 50%; opacity: .3;
+  background: linear-gradient(#FF7518, #8B0000 55%);
+  -webkit-mask: repeating-linear-gradient(#000 0 22px, transparent 22px 29px);
+  mask: repeating-linear-gradient(#000 0 22px, transparent 22px 29px); }
+.pf-floor { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 18vh; overflow: hidden;
+  background: #0a0a0a; border-top: 2px solid #FF7518; box-shadow: 0 -6px 30px rgba(255,117,24,.35); }
+.pf-grid { position: absolute; left: -50%; right: -50%; top: 0; height: 300%; transform-origin: top;
+  transform: perspective(300px) rotateX(60deg);
+  background-image: linear-gradient(#8B0000 2px, transparent 2px), linear-gradient(90deg, #8B0000 2px, transparent 2px);
+  background-size: 60px 40px; animation: pf-drive 1.6s linear infinite; }
+.pf-ember { position: absolute; z-index: 1; bottom: -10px; opacity: 0; pointer-events: none;
+  animation: pf-float linear infinite; }
+
+@keyframes pf-appear { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes pf-blink { 50% { opacity: 0; } }
+@keyframes pf-drive { to { background-position: 0 40px; } }
+@keyframes pf-float { 10% { opacity: .9; } to { opacity: 0; transform: translate(30px, -90vh); } }
+
+@media (max-width: 760px) { .pf-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .pf-grid, .pf-cursor, .pf-lines li, .pf-ember { animation: none; }
 }
