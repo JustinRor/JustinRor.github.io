@@ -3,11 +3,11 @@ export default function App() {
     <main className="container mx-auto px-4 py-12">
       <div className="max-w-2xl">
         <h1 className="text-5xl font-bold text-(--text) mb-6">
-          Welkom op mijn portfolio
+          Justin Rorije zijn Prachtige Portfolio
         </h1>
         
         <p className="text-lg text-(--muted) leading-relaxed mb-8">
-          Dit portfolio is gebouwd met React, Vite en Tailwind CSS v4.
+          Dit is de home page van het Portfolio.
         </p>
 
         <div className="bg-(--surface) border border-(--bordercolor) rounded-lg p-6">
