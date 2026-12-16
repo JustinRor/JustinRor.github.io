@@ -3,11 +3,11 @@ export default function App() {
     <main className="container mx-auto px-4 py-12">
       <div className="max-w-2xl">
         <h1 className="text-5xl font-bold mb-2 pixel-font">
-          <span className="text-[#FF7518]">
+          <span className="block text-4xl text-[#FF7518]">
             Justin Rorije
           </span>
           <br />
-          <span className="text-[#8B0000]">
+          <span className="block text-2xl text-[#8B0000] pixel-font">
             Prachtige Portfolio
           </span>
         </h1>
