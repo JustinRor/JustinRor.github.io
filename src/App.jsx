@@ -2,13 +2,13 @@ export default function App() {
   return (
     <main className="container mx-auto px-4 py-12">
       <div className="max-w-2xl">
-        <h1 className="text-5xl font-bold mb-2">
-          <span className="text-[#8B0000]">
-            Het Prachtige Portfolio van:
+        <h1 className="text-5xl font-bold mb-2 pixel-font">
+          <span className="text-[#FF7518]">
+            Justin Rorije
           </span>
           <br />
-          <span className="text-[#FF7518]">
-            Justin Rorije 
+          <span className="text-[#8B0000]">
+            Prachtige Portfolio
           </span>
         </h1>
 
